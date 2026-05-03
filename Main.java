@@ -15,9 +15,14 @@ public class Main {
     private static final DateTimeFormatter FORMATTER =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
+    // colors for terminal messages
+    private static final String RED = "\u001B[31m";
+    private static final String GREEN = "\u001B[32m";
+    private static final String RESET = "\u001B[0m";
+
     // starts the program and controls the main loop
     public static void main(String[] args) {
-        System.out.println("Welcome to the Campus Event Management System");
+        System.out.println("Welcome to the KFUPM Campus Event Management System");
 
         boolean running = true;
 
@@ -40,7 +45,7 @@ public class Main {
             } else if (choice == 0) {
                 running = false;
             } else {
-                System.out.println("Invalid choice.");
+                printError("Invalid choice.");
             }
         }
 
@@ -78,7 +83,7 @@ public class Main {
             } else if (choice == 0) {
                 back = true;
             } else {
-                System.out.println("Invalid choice.");
+                printError("Invalid choice.");
             }
         }
     }
@@ -93,9 +98,9 @@ public class Main {
             Person person = new Person(name, email, phone);
             manager.addPerson(person);
 
-            System.out.println("Person added successfully.");
+            printSuccess("Person added successfully.");
         } catch (IllegalArgumentException ex) {
-            System.out.println("Error: " + ex.getMessage());
+            printError("Error: " + ex.getMessage());
         }
     }
 
@@ -104,7 +109,7 @@ public class Main {
         List<Person> people = manager.getPeople();
 
         if (people.isEmpty()) {
-            System.out.println("No people have been added yet.");
+            printError("No people have been added yet.");
             return;
         }
 
@@ -133,7 +138,7 @@ public class Main {
             } else if (choice == 0) {
                 back = true;
             } else {
-                System.out.println("Invalid choice.");
+                printError("Invalid choice.");
             }
         }
     }
@@ -141,7 +146,7 @@ public class Main {
     // gets department information and adds it
     private static void addDepartment() {
         if (manager.getPeople().isEmpty()) {
-            System.out.println("You must add a responsible person before adding a department.");
+            printError("You must add a responsible person before adding a department.");
             return;
         }
 
@@ -150,7 +155,7 @@ public class Main {
             Person responsiblePerson = selectPerson();
 
             if (responsiblePerson == null) {
-                System.out.println("Department creation cancelled.");
+                printError("Department creation cancelled.");
                 return;
             }
 
@@ -159,9 +164,9 @@ public class Main {
 
             manager.addDepartment(department);
 
-            System.out.println("Department added successfully.");
+            printSuccess("Department added successfully.");
         } catch (IllegalArgumentException ex) {
-            System.out.println("Error: " + ex.getMessage());
+            printError("Error: " + ex.getMessage());
         }
     }
 
@@ -170,7 +175,7 @@ public class Main {
         List<AcademicDepartment> departments = manager.getDepartments();
 
         if (departments.isEmpty()) {
-            System.out.println("No departments have been added yet.");
+            printError("No departments have been added yet.");
             return;
         }
 
@@ -208,7 +213,7 @@ public class Main {
             } else if (choice == 0) {
                 back = true;
             } else {
-                System.out.println("Invalid choice.");
+                printError("Invalid choice.");
             }
         }
     }
@@ -223,9 +228,9 @@ public class Main {
 
             manager.addVenue(new SportsArea(name, capacity, sportSupported, hasLighting));
 
-            System.out.println("Sports area added successfully.");
+            printSuccess("Sports area added successfully.");
         } catch (IllegalArgumentException ex) {
-            System.out.println("Error: " + ex.getMessage());
+            printError("Error: " + ex.getMessage());
         }
     }
 
@@ -241,9 +246,9 @@ public class Main {
             manager.addVenue(new LectureHall(name, capacity, buildingName,
                     roomNumber, hasSmartBoard));
 
-            System.out.println("Lecture hall added successfully.");
+            printSuccess("Lecture hall added successfully.");
         } catch (IllegalArgumentException ex) {
-            System.out.println("Error: " + ex.getMessage());
+            printError("Error: " + ex.getMessage());
         }
     }
 
@@ -258,9 +263,9 @@ public class Main {
             manager.addVenue(new ConferenceHall(name, capacity,
                     hasProjector, hasSoundSystem));
 
-            System.out.println("Conference hall added successfully.");
+            printSuccess("Conference hall added successfully.");
         } catch (IllegalArgumentException ex) {
-            System.out.println("Error: " + ex.getMessage());
+            printError("Error: " + ex.getMessage());
         }
     }
 
@@ -275,9 +280,9 @@ public class Main {
             manager.addVenue(new PublicSpace(name, capacity, outdoor,
                     locationDescription));
 
-            System.out.println("Public space added successfully.");
+            printSuccess("Public space added successfully.");
         } catch (IllegalArgumentException ex) {
-            System.out.println("Error: " + ex.getMessage());
+            printError("Error: " + ex.getMessage());
         }
     }
 
@@ -286,7 +291,7 @@ public class Main {
         List<Venue> venues = manager.getVenues();
 
         if (venues.isEmpty()) {
-            System.out.println("No venues have been added yet.");
+            printError("No venues have been added yet.");
             return;
         }
 
@@ -321,7 +326,7 @@ public class Main {
             } else if (choice == 0) {
                 back = true;
             } else {
-                System.out.println("Invalid choice.");
+                printError("Invalid choice.");
             }
         }
     }
@@ -329,12 +334,12 @@ public class Main {
     // gets event information and adds it
     private static void addEvent() {
         if (manager.getVenues().isEmpty()) {
-            System.out.println("You must add a venue before adding an event.");
+            printError("You must add a venue before adding an event.");
             return;
         }
 
         if (manager.getDepartments().isEmpty()) {
-            System.out.println("You must add a department before adding an event.");
+            printError("You must add a department before adding an event.");
             return;
         }
 
@@ -354,21 +359,21 @@ public class Main {
                     readDateTime("Enter end date/time (yyyy-MM-dd HH:mm): ");
 
             if (!start.isBefore(end)) {
-                System.out.println("Error: event start time must be before end time.");
+                printError("Error: event start time must be before end time.");
                 return;
             }
 
             Venue venue = selectVenue();
 
             if (venue == null) {
-                System.out.println("Event creation cancelled.");
+                printError("Event creation cancelled.");
                 return;
             }
 
             AcademicDepartment department = selectDepartment();
 
             if (department == null) {
-                System.out.println("Event creation cancelled.");
+                printError("Event creation cancelled.");
                 return;
             }
 
@@ -378,18 +383,18 @@ public class Main {
             Event conflict = manager.findConflictingEvent(event);
 
             if (conflict != null) {
-                System.out.println("Event was not added.");
-                System.out.println("Reason: venue conflict and time conflict.");
-                System.out.println("The selected venue is already booked during that time.");
+                printError("Event was not added.");
+                printError("Reason: venue conflict and time conflict.");
+                printError("The selected venue is already booked during that time.");
                 System.out.println("Conflicting event: " + conflict);
                 return;
             }
 
             manager.addEvent(event);
 
-            System.out.println("Event added successfully.");
+            printSuccess("Event added successfully.");
         } catch (IllegalArgumentException ex) {
-            System.out.println("Error: " + ex.getMessage());
+            printError("Error: " + ex.getMessage());
         }
     }
 
@@ -438,7 +443,7 @@ public class Main {
         List<Event> results = manager.searchEvents(keyword);
 
         if (results.isEmpty()) {
-            System.out.println("No matching events found.");
+            printError("No matching events found.");
             return;
         }
 
@@ -453,7 +458,7 @@ public class Main {
         Event event = selectEvent(true);
 
         if (event == null) {
-            System.out.println("Cancel operation stopped.");
+            printError("Cancel operation stopped.");
             return;
         }
 
@@ -461,14 +466,14 @@ public class Main {
                 readYesNo("Are you sure you want to cancel this event? (yes/no): ");
 
         if (!confirm) {
-            System.out.println("Cancel operation stopped.");
+            printError("Cancel operation stopped.");
             return;
         }
 
         if (manager.cancelEvent(event)) {
-            System.out.println("Event cancelled successfully.");
+            printSuccess("Event cancelled successfully.");
         } else {
-            System.out.println("Event could not be cancelled.");
+            printError("Event could not be cancelled.");
         }
     }
 
@@ -477,7 +482,7 @@ public class Main {
         List<Event> events = manager.getEvents();
 
         if (events.isEmpty()) {
-            System.out.println("No events have been added yet.");
+            printError("No events have been added yet.");
             return;
         }
 
@@ -492,22 +497,22 @@ public class Main {
         Event event = selectEvent(true);
 
         if (event == null) {
-            System.out.println("Registration cancelled.");
+            printError("Registration cancelled.");
             return;
         }
 
         if (event.isFull()) {
-            System.out.println("Registration rejected. This event is already full.");
+            printError("Registration rejected. This event is already full.");
             return;
         }
 
         if (manager.registerAttendee(event)) {
-            System.out.println("Attendee registered successfully.");
+            printSuccess("Attendee registered successfully.");
             System.out.println("Current attendees: "
                     + event.getRegisteredAttendees()
                     + "/" + event.getVenue().getCapacity());
         } else {
-            System.out.println("Registration rejected.");
+            printError("Registration rejected.");
         }
     }
 
@@ -524,7 +529,7 @@ public class Main {
         List<Person> people = manager.getPeople();
 
         if (people.isEmpty()) {
-            System.out.println("No people available.");
+            printError("No people available.");
             return null;
         }
 
@@ -550,7 +555,7 @@ public class Main {
         List<AcademicDepartment> departments = manager.getDepartments();
 
         if (departments.isEmpty()) {
-            System.out.println("No departments available.");
+            printError("No departments available.");
             return null;
         }
 
@@ -576,7 +581,7 @@ public class Main {
         List<Venue> venues = manager.getVenues();
 
         if (venues.isEmpty()) {
-            System.out.println("No venues available.");
+            printError("No venues available.");
             return null;
         }
 
@@ -609,9 +614,9 @@ public class Main {
 
         if (options.isEmpty()) {
             if (activeOnly) {
-                System.out.println("No active events available.");
+                printError("No active events available.");
             } else {
-                System.out.println("No events available.");
+                printError("No events available.");
             }
             return null;
         }
@@ -643,7 +648,7 @@ public class Main {
                 return value;
             }
 
-            System.out.println("Input cannot be empty. Please try again.");
+            printError("Input cannot be empty. Please try again.");
         }
     }
 
@@ -656,7 +661,7 @@ public class Main {
             try {
                 return Integer.parseInt(value);
             } catch (NumberFormatException ex) {
-                System.out.println("Please enter a valid integer.");
+                printError("Please enter a valid integer.");
             }
         }
     }
@@ -670,7 +675,7 @@ public class Main {
                 return value;
             }
 
-            System.out.println("Please enter a number from "
+            printError("Please enter a number from "
                     + min + " to " + max + ".");
         }
     }
@@ -684,7 +689,7 @@ public class Main {
                 return value;
             }
 
-            System.out.println("Please enter a number greater than zero.");
+            printError("Please enter a number greater than zero.");
         }
     }
 
@@ -696,7 +701,7 @@ public class Main {
             try {
                 return LocalDateTime.parse(value, FORMATTER);
             } catch (DateTimeParseException ex) {
-                System.out.println("Invalid date/time format. Example: 2025-05-04 13:30");
+                printError("Invalid date/time format. Example: 2025-05-04 13:30");
             }
         }
     }
@@ -714,7 +719,17 @@ public class Main {
                 return false;
             }
 
-            System.out.println("Please answer yes or no.");
+            printError("Please answer yes or no.");
         }
+    }
+
+    // prints success messages in green
+    private static void printSuccess(String message) {
+        System.out.println(GREEN + message + RESET);
+    }
+
+    // prints error messages in red
+    private static void printError(String message) {
+        System.out.println(RED + message + RESET);
     }
 }
