@@ -15,14 +15,20 @@ public class Main {
     private static final DateTimeFormatter FORMATTER =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
-    // colors for terminal messages
+    private static final String RESET = "\u001B[0m";
+    private static final String BOLD = "\u001B[1m";
     private static final String RED = "\u001B[31m";
     private static final String GREEN = "\u001B[32m";
-    private static final String RESET = "\u001B[0m";
+    private static final String YELLOW = "\u001B[33m";
+    private static final String BLUE = "\u001B[34m";
+    private static final String PURPLE = "\u001B[35m";
+    private static final String CYAN = "\u001B[36m";
+    private static final String WHITE = "\u001B[37m";
+    private static final String GRAY = "\u001B[90m";
 
     // starts the program and controls the main loop
     public static void main(String[] args) {
-        System.out.println("Welcome to the KFUPM Campus Event Management System");
+        printTitle("KFUPM campus event management system");
 
         boolean running = true;
 
@@ -49,19 +55,19 @@ public class Main {
             }
         }
 
-        System.out.println("Thank you for using the system. Goodbye!");
+        printInfo("Thank you for using the system. Goodbye!");
     }
 
     // prints the main menu options
     private static void printMainMenu() {
-        System.out.println("\n========== Main Menu ==========");
-        System.out.println("1. Manage People");
-        System.out.println("2. Manage Departments");
-        System.out.println("3. Manage Venues");
-        System.out.println("4. Manage Events");
-        System.out.println("5. Register Attendee");
-        System.out.println("6. View All Data");
-        System.out.println("0. Exit");
+        printMenuHeader("main menu");
+        printMenuOption(1, "Manage People");
+        printMenuOption(2, "Manage Departments");
+        printMenuOption(3, "Manage Venues");
+        printMenuOption(4, "Manage Events");
+        printMenuOption(5, "Register Attendee");
+        printMenuOption(6, "View All Data");
+        printMenuOption(0, "Exit");
     }
 
     // controls the people submenu
@@ -69,10 +75,10 @@ public class Main {
         boolean back = false;
 
         while (!back) {
-            System.out.println("\n---------- People Menu ----------");
-            System.out.println("1. Add Person");
-            System.out.println("2. View People");
-            System.out.println("0. Back");
+            printMenuHeader("people menu");
+            printMenuOption(1, "Add Person");
+            printMenuOption(2, "View People");
+            printMenuOption(0, "Back");
 
             int choice = readIntInRange("Enter your choice: ", 0, 2);
 
@@ -90,6 +96,8 @@ public class Main {
 
     // gets person information and adds it
     private static void addPerson() {
+        printSection("add person");
+
         try {
             String name = readNonEmptyString("Enter person name: ");
             String email = readNonEmptyString("Enter email: ");
@@ -113,9 +121,9 @@ public class Main {
             return;
         }
 
-        System.out.println("\nPeople:");
+        printListHeader("people");
         for (Person person : people) {
-            System.out.println(person);
+            printItem(person.toString());
         }
     }
 
@@ -124,10 +132,10 @@ public class Main {
         boolean back = false;
 
         while (!back) {
-            System.out.println("\n---------- Departments Menu ----------");
-            System.out.println("1. Add Department");
-            System.out.println("2. View Departments");
-            System.out.println("0. Back");
+            printMenuHeader("departments menu");
+            printMenuOption(1, "Add Department");
+            printMenuOption(2, "View Departments");
+            printMenuOption(0, "Back");
 
             int choice = readIntInRange("Enter your choice: ", 0, 2);
 
@@ -145,6 +153,8 @@ public class Main {
 
     // gets department information and adds it
     private static void addDepartment() {
+        printSection("add department");
+
         if (manager.getPeople().isEmpty()) {
             printError("You must add a responsible person before adding a department.");
             return;
@@ -179,9 +189,9 @@ public class Main {
             return;
         }
 
-        System.out.println("\nDepartments:");
+        printListHeader("departments");
         for (AcademicDepartment department : departments) {
-            System.out.println(department);
+            printItem(department.toString());
         }
     }
 
@@ -190,13 +200,13 @@ public class Main {
         boolean back = false;
 
         while (!back) {
-            System.out.println("\n---------- Venues Menu ----------");
-            System.out.println("1. Add Sports Area");
-            System.out.println("2. Add Lecture Hall");
-            System.out.println("3. Add Conference Hall");
-            System.out.println("4. Add Public Space");
-            System.out.println("5. View Venues");
-            System.out.println("0. Back");
+            printMenuHeader("venues menu");
+            printMenuOption(1, "Add Sports Area");
+            printMenuOption(2, "Add Lecture Hall");
+            printMenuOption(3, "Add Conference Hall");
+            printMenuOption(4, "Add Public Space");
+            printMenuOption(5, "View Venues");
+            printMenuOption(0, "Back");
 
             int choice = readIntInRange("Enter your choice: ", 0, 5);
 
@@ -220,6 +230,8 @@ public class Main {
 
     // gets sports area information and adds it
     private static void addSportsArea() {
+        printSection("add sports area");
+
         try {
             String name = readNonEmptyString("Enter sports area name: ");
             int capacity = readPositiveInt("Enter maximum capacity: ");
@@ -236,6 +248,8 @@ public class Main {
 
     // gets lecture hall information and adds it
     private static void addLectureHall() {
+        printSection("add lecture hall");
+
         try {
             String name = readNonEmptyString("Enter lecture hall name: ");
             int capacity = readPositiveInt("Enter maximum capacity: ");
@@ -254,6 +268,8 @@ public class Main {
 
     // gets conference hall information and adds it
     private static void addConferenceHall() {
+        printSection("add conference hall");
+
         try {
             String name = readNonEmptyString("Enter conference hall name: ");
             int capacity = readPositiveInt("Enter maximum capacity: ");
@@ -271,6 +287,8 @@ public class Main {
 
     // gets public space information and adds it
     private static void addPublicSpace() {
+        printSection("add public space");
+
         try {
             String name = readNonEmptyString("Enter public space name: ");
             int capacity = readPositiveInt("Enter maximum capacity: ");
@@ -295,9 +313,9 @@ public class Main {
             return;
         }
 
-        System.out.println("\nVenues:");
+        printListHeader("venues");
         for (Venue venue : venues) {
-            System.out.println(venue.getDetails());
+            printItem(venue.getDetails());
         }
     }
 
@@ -306,12 +324,12 @@ public class Main {
         boolean back = false;
 
         while (!back) {
-            System.out.println("\n---------- Events Menu ----------");
-            System.out.println("1. Add Event");
-            System.out.println("2. Search Event");
-            System.out.println("3. Cancel Event");
-            System.out.println("4. View Events");
-            System.out.println("0. Back");
+            printMenuHeader("events menu");
+            printMenuOption(1, "Add Event");
+            printMenuOption(2, "Search Event");
+            printMenuOption(3, "Cancel Event");
+            printMenuOption(4, "View Events");
+            printMenuOption(0, "Back");
 
             int choice = readIntInRange("Enter your choice: ", 0, 4);
 
@@ -333,6 +351,8 @@ public class Main {
 
     // gets event information and adds it
     private static void addEvent() {
+        printSection("add event");
+
         if (manager.getVenues().isEmpty()) {
             printError("You must add a venue before adding an event.");
             return;
@@ -344,11 +364,11 @@ public class Main {
         }
 
         try {
-            System.out.println("\nChoose event type:");
-            System.out.println("1. Sports Event");
-            System.out.println("2. Social Event");
-            System.out.println("3. Religious Event");
-            System.out.println("4. Academic Event");
+            printListHeader("choose event type");
+            printMenuOption(1, "Sports Event");
+            printMenuOption(2, "Social Event");
+            printMenuOption(3, "Religious Event");
+            printMenuOption(4, "Academic Event");
 
             int type = readIntInRange("Enter event type: ", 1, 4);
 
@@ -386,7 +406,7 @@ public class Main {
                 printError("Event was not added.");
                 printError("Reason: venue conflict and time conflict.");
                 printError("The selected venue is already booked during that time.");
-                System.out.println("Conflicting event: " + conflict);
+                printInfo("Conflicting event: " + conflict);
                 return;
             }
 
@@ -437,6 +457,7 @@ public class Main {
 
     // searches and prints matching events
     private static void searchEvent() {
+        printSection("search event");
         String keyword =
                 readNonEmptyString("Enter search keyword, event type, venue, or department: ");
 
@@ -447,14 +468,15 @@ public class Main {
             return;
         }
 
-        System.out.println("\nSearch Results:");
+        printListHeader("search results");
         for (Event event : results) {
-            System.out.println(event.getDetails());
+            printItem(event.getDetails());
         }
     }
 
     // lets the user cancel an active event
     private static void cancelEvent() {
+        printSection("cancel event");
         Event event = selectEvent(true);
 
         if (event == null) {
@@ -486,14 +508,15 @@ public class Main {
             return;
         }
 
-        System.out.println("\nEvents:");
+        printListHeader("events");
         for (Event event : events) {
-            System.out.println(event.getDetails());
+            printItem(event.getDetails());
         }
     }
 
     // registers one attendee for an active event
     private static void registerAttendee() {
+        printSection("register attendee");
         Event event = selectEvent(true);
 
         if (event == null) {
@@ -508,7 +531,7 @@ public class Main {
 
         if (manager.registerAttendee(event)) {
             printSuccess("Attendee registered successfully.");
-            System.out.println("Current attendees: "
+            printInfo("Current attendees: "
                     + event.getRegisteredAttendees()
                     + "/" + event.getVenue().getCapacity());
         } else {
@@ -518,6 +541,7 @@ public class Main {
 
     // prints all stored data
     private static void viewAllData() {
+        printSection("all stored data");
         viewPeople();
         viewDepartments();
         viewVenues();
@@ -533,13 +557,13 @@ public class Main {
             return null;
         }
 
-        System.out.println("\nSelect a person:");
+        printListHeader("select a person");
 
         for (int i = 0; i < people.size(); i++) {
-            System.out.println((i + 1) + ". " + people.get(i));
+            printMenuOption(i + 1, people.get(i).toString());
         }
 
-        System.out.println("0. Cancel");
+        printMenuOption(0, "Cancel");
 
         int choice = readIntInRange("Enter choice: ", 0, people.size());
 
@@ -559,13 +583,13 @@ public class Main {
             return null;
         }
 
-        System.out.println("\nSelect a department:");
+        printListHeader("select a department");
 
         for (int i = 0; i < departments.size(); i++) {
-            System.out.println((i + 1) + ". " + departments.get(i));
+            printMenuOption(i + 1, departments.get(i).toString());
         }
 
-        System.out.println("0. Cancel");
+        printMenuOption(0, "Cancel");
 
         int choice = readIntInRange("Enter choice: ", 0, departments.size());
 
@@ -585,13 +609,13 @@ public class Main {
             return null;
         }
 
-        System.out.println("\nSelect a venue:");
+        printListHeader("select a venue");
 
         for (int i = 0; i < venues.size(); i++) {
-            System.out.println((i + 1) + ". " + venues.get(i).getDetails());
+            printMenuOption(i + 1, venues.get(i).getDetails());
         }
 
-        System.out.println("0. Cancel");
+        printMenuOption(0, "Cancel");
 
         int choice = readIntInRange("Enter choice: ", 0, venues.size());
 
@@ -621,13 +645,13 @@ public class Main {
             return null;
         }
 
-        System.out.println("\nSelect an event:");
+        printListHeader("select an event");
 
         for (int i = 0; i < options.size(); i++) {
-            System.out.println((i + 1) + ". " + options.get(i));
+            printMenuOption(i + 1, options.get(i).toString());
         }
 
-        System.out.println("0. Cancel");
+        printMenuOption(0, "Cancel");
 
         int choice = readIntInRange("Enter choice: ", 0, options.size());
 
@@ -641,7 +665,7 @@ public class Main {
     // reads text that cannot be empty
     private static String readNonEmptyString(String prompt) {
         while (true) {
-            System.out.print(prompt);
+            System.out.print(BLUE + prompt + RESET);
             String value = input.nextLine().trim();
 
             if (!value.isEmpty()) {
@@ -655,7 +679,7 @@ public class Main {
     // reads an integer from the user
     private static int readInt(String prompt) {
         while (true) {
-            System.out.print(prompt);
+            System.out.print(BLUE + prompt + RESET);
             String value = input.nextLine().trim();
 
             try {
@@ -723,13 +747,79 @@ public class Main {
         }
     }
 
+    // prints the program title
+    private static void printTitle(String title) {
+        String line = repeat("=", 52);
+        System.out.println(CYAN + BOLD + line + RESET);
+        System.out.println(CYAN + BOLD + center(title.toUpperCase(), 52) + RESET);
+        System.out.println(CYAN + BOLD + line + RESET);
+    }
+
+    // prints a menu header
+    private static void printMenuHeader(String title) {
+        System.out.println();
+        System.out.println(CYAN + BOLD + repeat("=", 52) + RESET);
+        System.out.println(CYAN + BOLD + center(title.toUpperCase(), 52) + RESET);
+        System.out.println(CYAN + BOLD + repeat("=", 52) + RESET);
+    }
+
+    // prints a smaller section title
+    private static void printSection(String title) {
+        System.out.println();
+        System.out.println(PURPLE + BOLD + "--- " + title.toUpperCase() + " ---" + RESET);
+    }
+
+    // prints a list header
+    private static void printListHeader(String title) {
+        System.out.println();
+        System.out.println(YELLOW + BOLD + "[ " + title.toUpperCase() + " ]" + RESET);
+    }
+
+    // prints one menu option
+    private static void printMenuOption(int number, String text) {
+        System.out.println(YELLOW + "  " + number + RESET + GRAY + "  |  " + RESET + WHITE + text + RESET);
+    }
+
+    // prints one list item
+    private static void printItem(String text) {
+        System.out.println(WHITE + "  - " + text + RESET);
+    }
+
     // prints success messages in green
     private static void printSuccess(String message) {
-        System.out.println(GREEN + message + RESET);
+        System.out.println(GREEN + BOLD + "[success] " + RESET + GREEN + message + RESET);
     }
 
     // prints error messages in red
     private static void printError(String message) {
-        System.out.println(RED + message + RESET);
+        System.out.println(RED + BOLD + "[error] " + RESET + RED + message + RESET);
+    }
+
+    // prints information messages in cyan
+    private static void printInfo(String message) {
+        System.out.println(CYAN + BOLD + "[info] " + RESET + CYAN + message + RESET);
+    }
+
+    // repeats text a number of times
+    private static String repeat(String text, int times) {
+        String result = "";
+
+        for (int i = 0; i < times; i++) {
+            result += text;
+        }
+
+        return result;
+    }
+
+    // centers text inside a fixed width
+    private static String center(String text, int width) {
+        if (text.length() >= width) {
+            return text;
+        }
+
+        int leftPadding = (width - text.length()) / 2;
+        int rightPadding = width - text.length() - leftPadding;
+
+        return repeat(" ", leftPadding) + text + repeat(" ", rightPadding);
     }
 }
